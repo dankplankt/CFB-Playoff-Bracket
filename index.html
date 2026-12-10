@@ -924,6 +924,7 @@ if ($csvText === false) {
                 function rankedTeams(n) {
                     const list = cfpRankings.slice(0, n);
                     if (n === 12) list[11] = "Boise State";
+                    if (n === 24) list[23] = "Boise State";
                     return list.map((name, i) => ({ seed: i + 1, name }));
                 }
                 function defaultTeams(n) {
