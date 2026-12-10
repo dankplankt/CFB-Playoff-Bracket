@@ -693,7 +693,22 @@ if ($csvText === false) {
                     rounds = [],
                     picks = {},
                     lastChampion = null;
-                const comparisonData = loadMetrics(<?= json_encode($csvText, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>);
+               let comparisonData = {};
+
+                fetch("./cfb_2026_fpi_sos_sor_sp_ranks.csv")
+                  .then(response => {
+                    if (!response.ok) {
+                      throw new Error("CSV file not found");
+                    }
+                    return response.text();
+  })
+  .then(csv => {
+    comparisonData = loadMetrics(csv);
+    console.log("Statistics loaded successfully");
+  })
+  .catch(error => {
+    console.error("Failed to load statistics:", error);
+  });
                 const sizes = [4, 6, 12, 24];
                 const fbsTeams = [
                     "Air Force","Akron","Alabama","Appalachian State","Arizona","Arizona State","Arkansas","Arkansas State","Army","Auburn","BYU",
